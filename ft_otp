@@ -71,6 +71,10 @@ generate_hotp() {
 	counter="$(($(date +%s) / 30))"
 	val="$(decrypt "$kval")"
 	[ $? -ne "0" ] && exit 1
+	if ! echo -n "$val" | grep -qE '^([0-9a-fA-F]{2})+$'; then
+		err_msg "hex decoding of secret key failed"
+		exit 1
+	fi
 	bash hotp.sh "$counter" "$val"
 }
 

@@ -16,7 +16,7 @@ test_case1=(
 
 chk() {
 	local case="$1" expected="$2" res="$3" explain="$4"
-	printf "Test case \"$1\": "
+	printf "🍚 Test case \"$1\": "
 	if [ "$res" = "$expected" ]; then
 		echo "✅"
 	else
@@ -47,3 +47,10 @@ res="$(bash ft_otp -k ft_otp.key)"
 shopt -u -o xtrace
 
 chk "Generate TOTP -> expected: $expected" "$expected" "$res" "got $res"
+
+echo
+key=3132333435363738393031323334353637383930
+counter=37037036
+expected=$(./oathtool -c $counter $key)
+res=$(./hotp.sh $counter $key)
+chk "先頭が0になるときのテスト expected: $expected" "$expected" "$res" "got $res"

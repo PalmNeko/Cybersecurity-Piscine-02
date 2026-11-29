@@ -9,3 +9,4 @@
 | `differ.sh` | 補助プログラム。ft_otp.keyを使って、ft_otpとoathtoolの結果を出力する |
 | `test.sh` | テストプログラム。ft_otpのテストを行う |
 | `oathtool` | oathtoolプログラム。42の環境でこのコマンドが使えなかったので、dockerで実装 |
+| `oneshot.sh` | テストプログラム。一連の流れを１つのコマンドで行う。詳細なテストには不向き。 |

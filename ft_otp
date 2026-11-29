@@ -54,8 +54,8 @@ generate_ft_otp() {
 	if ! [ -e "$gval" ]; then
 		err_msg "file '$gval' does not exist."
 		exit 1
-	# elif ! cat "$gval" | grep -qE '^[0-9a-fA-F]{64,}$'; then # >= 64
-	elif ! cat "$gval" | grep -qE '^([0-9a-fA-F]{2}){32,}$'; then # == 64
+	# elif ! cat "$gval" | grep -qE '^([0-9a-fA-F]{2}){32,}$'; then # == 64
+	elif ! cat "$gval" | grep -qE '^([0-9a-fA-F]{2}){32,}$'; then # >= 64
 		err_msg "key must be 64 hexadecimal characters."
 		exit 1
 	fi

@@ -7,6 +7,7 @@ usage() {
 	echo "  -g          generate ft_otp.key with encryption." >&2
 	echo "  -k          generate a temporary password with HOTP algorith and using <encrypted>." >&2
 	echo "  -d          decrypt <encrypted>." >&2
+	echo "  -e          encrypt <hex>." >&2
 }
 
 main() {
@@ -17,6 +18,8 @@ main() {
 		generate_hotp
 	elif [ -n "$dval" ]; then
 		decrypt "$dval"
+	elif [ -n "$eval" ]; then
+		encrypt "$eval" ft_otp.key
 	else
 		usage
 		exit 1
@@ -28,11 +31,12 @@ err_msg() {
 }
 
 parse_args() {
-	while getopts 'g:k:d:' name; do
+	while getopts 'g:k:d:e:' name; do
 		case "$name" in
 			g) gval="$OPTARG";;
 			k) kval="$OPTARG" ;;
 			d) dval="$OPTARG" ;;
+			e) eval="$OPTARG" ;;
 			*) usage ; exit 2 ;;
 		esac
 	done

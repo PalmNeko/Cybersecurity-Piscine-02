@@ -1,0 +1,13 @@
+#!/bin/bash
+
+IMAGE=oathtool:alpine
+
+docker build -qt $IMAGE - > /dev/null << EOF
+FROM alpine
+
+RUN apk update && apk upgrade && \
+    apk add oath-toolkit-oathtool && \
+    rm -rf /var/cache/apk /var/log /root/.ash_history
+EOF
+
+docker run --rm $IMAGE oathtool "$@"

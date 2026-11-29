@@ -1,4 +1,4 @@
-
+#!/bin/bash
 
 # Test value https://datatracker.ietf.org/doc/html/rfc4226#page-32
 test_case1=(
@@ -42,7 +42,7 @@ chk "Encrypting" "" "$(file ft_otp.key | grep "text")" "ft_otp.key is not encryp
 echo
 echo "Generating TOTP..."
 shopt -s -o xtrace
-expected="$(oathtool --totp @key.txt)" # <- is = `oathtool --totp $(cat key.txt)` but securyty reason`
+expected="$(./oathtool --totp $(cat key.txt))"
 res="$(bash ft_otp -k ft_otp.key)"
 shopt -u -o xtrace
 

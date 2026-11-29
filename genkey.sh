@@ -1,9 +1,4 @@
 #!/bin/bash
 
-openssl rand -hex 32 | tr -d '\n' > key.txt
-
-echo Generated key saved in key.txt
-
-printf "key: \""
-cat key.txt
-echo \"
+byte_num="${1:-32}"
+openssl rand -hex "$byte_num" | tr -d '\n'
